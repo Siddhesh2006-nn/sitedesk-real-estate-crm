@@ -1,0 +1,94 @@
+{
+  "name": "SiteDesk | Enquiry dry run",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "name": "Start demo",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Sample enquiry",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{buyer:'Maya Shah',project:'Cedar Heights',consent:true, optedOut:false}}];"
+      }
+    },
+    {
+      "name": "Check consent",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json})=>({json:{...json,eligible:json.consent===true && json.optedOut===false}}));"
+      }
+    },
+    {
+      "name": "Prepare next step",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json})=>({json:{...json,next:json.eligible?'Review visit request':'Suppress outreach',sent:false}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Start demo": {
+      "main": [
+        [
+          {
+            "node": "Sample enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample enquiry": {
+      "main": [
+        [
+          {
+            "node": "Check consent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check consent": {
+      "main": [
+        [
+          {
+            "node": "Prepare next step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

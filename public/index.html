@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SiteDesk · Real estate CRM</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/login.css" />
+  </head>
+  <body class="locked">
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">S</span>
+          <div><b>SiteDesk</b><small>REAL ESTATE WORKSPACE</small></div>
+        </div>
+        <nav id="nav" aria-label="Screen navigation"></nav>
+        <footer class="rail-foot">SiteDesk</footer>
+      </aside>
+      <div class="work">
+        <div class="top">
+          <div class="crumb">
+            <strong>New Real Estate</strong><span aria-hidden="true">/</span
+            ><span>Workspace</span>
+          </div>
+          <div class="top-right">
+            <button id="connection" class="badge" data-a="refresh">
+              Connecting</button
+            ><a href="#access" class="userdot" aria-label="Account">SD</a>
+          </div>
+        </div>
+        <div id="notice" role="status"></div>
+        <main id="main">Loading workspace…</main>
+      </div>
+    </div>
+    <template id="sky"
+      ><svg viewBox="0 0 425 236" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="glow" x1="0" x2="1">
+            <stop stop-color="#c2a26c" stop-opacity=".26" />
+            <stop offset="1" stop-color="#a78143" stop-opacity=".92" />
+          </linearGradient>
+          <pattern
+            id="hatch"
+            width="9"
+            height="9"
+            patternUnits="userSpaceOnUse"
+          >
+            <path d="M9 0H0V9" stroke="#c2a26c" stroke-opacity=".23" />
+          </pattern>
+        </defs>
+        <circle cx="305" cy="85" r="70" stroke="#ac854d" stroke-opacity=".24" />
+        <circle cx="305" cy="85" r="61" stroke="#ac854d" stroke-opacity=".12" />
+        <path
+          d="M50 205H423M100 204V100L184 50V205M184 50l61 36v119M245 205V119l78-42v128m0-128 51 33v95M72 205v-66l28-16M374 139l28 13v53M153 72v133m61-137v137m65-104v104m74-108v108"
+          stroke="url(#glow)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M101 101l82-50v153h-82zm146 18l75-41v126h-75z"
+          fill="url(#hatch)"
+        />
+        <path
+          d="M101 126l82-45 62 35m-144 38l82-43 62 36m-144 35l82-42 62 36m2-31l75-41 52 32m-127 33l75-39 52 34m-127 32l75-40 52 34M25 215h363"
+          stroke="#a6814c"
+          stroke-opacity=".38"
+        />
+        <path
+          d="M184 50V21m139 56V56"
+          stroke="#ead9af"
+          stroke-opacity=".4"
+        /></svg
+    ></template>
+    <dialog></dialog>
+    <script src="/supabase.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

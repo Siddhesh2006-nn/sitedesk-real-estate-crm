@@ -1,0 +1,17 @@
+private/
+.env*
+node_modules/
+*.log
+
+dist/
+.vercel/
+
+*.age
+*.dpapi
+*.dump
+*.pem
+*.key
+password*.txt
+auth.env
+
+.demo/

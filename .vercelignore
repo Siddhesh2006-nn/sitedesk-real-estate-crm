@@ -1,0 +1,33 @@
+private
+.env*
+.vscode
+.vercel
+node_modules
+dist
+reference
+tests
+supabase
+*.log
+scripts/check-live.js
+scripts/configure-auth.js
+server.js
+actions.js
+scripts/rollback-search-paths.sql
+scripts/check-db-restore.js
+scripts/recovery
+
+# Local-only recovery material and configuration
+*.age
+*.dpapi
+*.dump
+*.pem
+*.key
+password*.txt
+auth.env*
+*.md
+# Twilio Protected Function, separate from the CRM preview
+scripts/twilio
+
+.demo
+docs
+n8n

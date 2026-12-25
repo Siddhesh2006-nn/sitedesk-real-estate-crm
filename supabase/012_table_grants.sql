@@ -1,0 +1,23 @@
+REVOKE TRUNCATE, TRIGGER, REFERENCES ON TABLE
+  public.re_booking_links,
+  public.re_daily_summary_log,
+  public.re_dashboard_users,
+  public.re_error_log,
+  public.re_escalations,
+  public.re_followup_log,
+  public.re_kb,
+  public.re_lead_sources,
+  public.re_leads,
+  public.re_media,
+  public.re_message_files,
+  public.re_messages,
+  public.re_projects,
+  public.re_rejected_leads,
+  public.re_reminder_log,
+  public.re_scoring_rules,
+  public.re_settings,
+  public.re_site_visits,
+  public.re_staff,
+  public.re_units,
+  public.re_v_funnel
+FROM anon, authenticated;

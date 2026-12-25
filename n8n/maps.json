@@ -1,0 +1,2559 @@
+[
+ {
+  "name": "02 | WhatsApp Inbound AI Agent",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    800,
+    "webhook",
+    "WA Inbound (POST)"
+   ],
+   [
+    224,
+    800,
+    "code",
+    "Validate Event"
+   ],
+   [
+    448,
+    800,
+    "if",
+    "Event OK?"
+   ],
+   [
+    672,
+    800,
+    "code",
+    "Normalize Inbound"
+   ],
+   [
+    896,
+    800,
+    "if",
+    "Is Message?"
+   ],
+   [
+    1120,
+    704,
+    "httpRequest",
+    "Upsert Lead"
+   ],
+   [
+    1344,
+    704,
+    "httpRequest",
+    "Log Inbound"
+   ],
+   [
+    1568,
+    704,
+    "if",
+    "New Message? (not a retry)"
+   ],
+   [
+    1792,
+    704,
+    "code",
+    "Gate Control"
+   ],
+   [
+    2016,
+    688,
+    "switch",
+    "Route Control"
+   ],
+   [
+    2240,
+    416,
+    "httpRequest",
+    "Set Opt Flag"
+   ],
+   [
+    2464,
+    416,
+    "code",
+    "Build Opt Ack"
+   ],
+   [
+    2688,
+    416,
+    "executeWorkflow",
+    "Send Opt Ack"
+   ],
+   [
+    2240,
+    608,
+    "noOp",
+    "Human Has Chat: AI Silent"
+   ],
+   [
+    2464,
+    800,
+    "httpRequest",
+    "Fetch Agent Context"
+   ],
+   [
+    2688,
+    800,
+    "if",
+    "Has Media?"
+   ],
+   [
+    3360,
+    688,
+    "switch",
+    "Route Media Type"
+   ],
+   [
+    3808,
+    416,
+    "httpRequest",
+    "Speech to Text (Sarvam)"
+   ],
+   [
+    4032,
+    416,
+    "set",
+    "Voice -> user_text"
+   ],
+   [
+    4256,
+    800,
+    "code",
+    "Build Agent Prompt"
+   ],
+   [
+    3584,
+    704,
+    "code",
+    "Build Vision Request"
+   ],
+   [
+    3808,
+    704,
+    "httpRequest",
+    "Describe with Groq Vision"
+   ],
+   [
+    4032,
+    704,
+    "set",
+    "Vision -> user_text"
+   ],
+   [
+    4032,
+    896,
+    "set",
+    "Unreadable -> user_text"
+   ],
+   [
+    4032,
+    1088,
+    "set",
+    "Text -> user_text"
+   ],
+   [
+    1120,
+    896,
+    "httpRequest",
+    "Update Delivery Status"
+   ],
+   [
+    4480,
+    800,
+    "httpRequest",
+    "Save Transcript on Message"
+   ],
+   [
+    4896,
+    800,
+    "agent",
+    "WhatsApp Sales Agent"
+   ],
+   [
+    4832,
+    1024,
+    "httpRequestTool",
+    "update_lead"
+   ],
+   [
+    4960,
+    1024,
+    "httpRequestTool",
+    "check_availability"
+   ],
+   [
+    5216,
+    1024,
+    "httpRequestTool",
+    "escalate_to_human"
+   ],
+   [
+    5424,
+    800,
+    "httpRequest",
+    "Escalate: Agent Error"
+   ],
+   [
+    5648,
+    800,
+    "code",
+    "Fallback Reply"
+   ],
+   [
+    5872,
+    800,
+    "executeWorkflow",
+    "Send Reply"
+   ],
+   [
+    5648,
+    608,
+    "code",
+    "Clean Reply"
+   ],
+   [
+    6096,
+    800,
+    "httpRequest",
+    "Alert State"
+   ],
+   [
+    6320,
+    800,
+    "code",
+    "Build Alerts"
+   ],
+   [
+    6544,
+    800,
+    "executeWorkflow",
+    "Notify Sales Team"
+   ],
+   [
+    3584,
+    1000,
+    "extractFromFile",
+    "Extract PDF Text"
+   ],
+   [
+    3808,
+    1000,
+    "set",
+    "PDF -> user_text"
+   ],
+   [
+    4704,
+    1024,
+    "lmChatGroq",
+    "Groq (Fallback)"
+   ],
+   [
+    3136,
+    704,
+    "code",
+    "Base64 to File"
+   ],
+   [
+    2912,
+    704,
+    "httpRequest",
+    "Download Media"
+   ],
+   [
+    2240,
+    1300,
+    "code",
+    "Build Tap Action"
+   ],
+   [
+    2464,
+    1300,
+    "httpRequest",
+    "Run Tap Action"
+   ],
+   [
+    2688,
+    1300,
+    "code",
+    "Split Tap Jobs"
+   ],
+   [
+    2912,
+    1300,
+    "executeWorkflow",
+    "Send Tap Messages"
+   ],
+   [
+    3136,
+    1300,
+    "code",
+    "Tap Done"
+   ],
+   [
+    5088,
+    1024,
+    "httpRequestTool",
+    "book_appointment"
+   ],
+   [
+    5344,
+    1024,
+    "httpRequestTool",
+    "search_knowledge"
+   ],
+   [
+    5472,
+    1024,
+    "httpRequestTool",
+    "project_info"
+   ],
+   [
+    5728,
+    1024,
+    "httpRequestTool",
+    "send_ui"
+   ],
+   [
+    4704,
+    1200,
+    "lmChatGoogleGemini",
+    "Gemini 3.5 (Primary)"
+   ],
+   [
+    2240,
+    1000,
+    "httpRequest",
+    "Intent Router"
+   ],
+   [
+    2464,
+    1000,
+    "if",
+    "Intent Handled?"
+   ],
+   [
+    2688,
+    1000,
+    "code",
+    "Split Intent Jobs"
+   ],
+   [
+    2912,
+    1000,
+    "executeWorkflow",
+    "Send Intent Messages"
+   ],
+   [
+    4368,
+    1000,
+    "httpRequest",
+    "Retrieve Facts"
+   ],
+   [
+    4592,
+    1000,
+    "code",
+    "Add Facts to Prompt"
+   ],
+   [
+    5760,
+    400,
+    "if",
+    "Reply Looping?"
+   ],
+   [
+    5984,
+    300,
+    "httpRequest",
+    "Escalate: Loop"
+   ],
+   [
+    6208,
+    300,
+    "code",
+    "Loop Reply"
+   ],
+   [
+    3808,
+    224,
+    "httpRequest",
+    "Speech to Text (Groq Whisper)"
+   ],
+   [
+    4032,
+    224,
+    "set",
+    "Voice (Groq) -> user_text"
+   ],
+   [
+    100,
+    560,
+    "httpRequest",
+    "Verify Twilio signature"
+   ]
+  ],
+  "edges": [
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    4,
+    25,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    8,
+    9,
+    "main"
+   ],
+   [
+    9,
+    10,
+    "main"
+   ],
+   [
+    9,
+    13,
+    "main"
+   ],
+   [
+    9,
+    43,
+    "main"
+   ],
+   [
+    9,
+    53,
+    "main"
+   ],
+   [
+    10,
+    11,
+    "main"
+   ],
+   [
+    11,
+    12,
+    "main"
+   ],
+   [
+    14,
+    15,
+    "main"
+   ],
+   [
+    15,
+    42,
+    "main"
+   ],
+   [
+    15,
+    24,
+    "main"
+   ],
+   [
+    16,
+    17,
+    "main"
+   ],
+   [
+    16,
+    20,
+    "main"
+   ],
+   [
+    16,
+    38,
+    "main"
+   ],
+   [
+    16,
+    23,
+    "main"
+   ],
+   [
+    17,
+    18,
+    "main"
+   ],
+   [
+    17,
+    62,
+    "main"
+   ],
+   [
+    17,
+    23,
+    "main"
+   ],
+   [
+    18,
+    19,
+    "main"
+   ],
+   [
+    20,
+    21,
+    "main"
+   ],
+   [
+    22,
+    19,
+    "main"
+   ],
+   [
+    23,
+    19,
+    "main"
+   ],
+   [
+    24,
+    19,
+    "main"
+   ],
+   [
+    26,
+    27,
+    "main"
+   ],
+   [
+    27,
+    34,
+    "main"
+   ],
+   [
+    27,
+    31,
+    "main"
+   ],
+   [
+    28,
+    27,
+    "ai_tool"
+   ],
+   [
+    29,
+    27,
+    "ai_tool"
+   ],
+   [
+    30,
+    27,
+    "ai_tool"
+   ],
+   [
+    32,
+    33,
+    "main"
+   ],
+   [
+    33,
+    35,
+    "main"
+   ],
+   [
+    35,
+    36,
+    "main"
+   ],
+   [
+    36,
+    37,
+    "main"
+   ],
+   [
+    38,
+    39,
+    "main"
+   ],
+   [
+    38,
+    23,
+    "main"
+   ],
+   [
+    39,
+    19,
+    "main"
+   ],
+   [
+    21,
+    22,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    41,
+    16,
+    "main"
+   ],
+   [
+    42,
+    41,
+    "main"
+   ],
+   [
+    43,
+    44,
+    "main"
+   ],
+   [
+    44,
+    45,
+    "main"
+   ],
+   [
+    45,
+    46,
+    "main"
+   ],
+   [
+    46,
+    47,
+    "main"
+   ],
+   [
+    47,
+    35,
+    "main"
+   ],
+   [
+    48,
+    27,
+    "ai_tool"
+   ],
+   [
+    49,
+    27,
+    "ai_tool"
+   ],
+   [
+    50,
+    27,
+    "ai_tool"
+   ],
+   [
+    51,
+    27,
+    "ai_tool"
+   ],
+   [
+    53,
+    54,
+    "main"
+   ],
+   [
+    54,
+    55,
+    "main"
+   ],
+   [
+    54,
+    14,
+    "main"
+   ],
+   [
+    55,
+    56,
+    "main"
+   ],
+   [
+    56,
+    47,
+    "main"
+   ],
+   [
+    19,
+    57,
+    "main"
+   ],
+   [
+    57,
+    58,
+    "main"
+   ],
+   [
+    58,
+    26,
+    "main"
+   ],
+   [
+    34,
+    59,
+    "main"
+   ],
+   [
+    59,
+    60,
+    "main"
+   ],
+   [
+    59,
+    33,
+    "main"
+   ],
+   [
+    60,
+    61,
+    "main"
+   ],
+   [
+    61,
+    33,
+    "main"
+   ],
+   [
+    31,
+    32,
+    "main"
+   ],
+   [
+    52,
+    27,
+    "ai_languageModel"
+   ],
+   [
+    40,
+    27,
+    "ai_languageModel"
+   ],
+   [
+    62,
+    63,
+    "main"
+   ],
+   [
+    62,
+    23,
+    "main"
+   ],
+   [
+    63,
+    19,
+    "main"
+   ],
+   [
+    0,
+    64,
+    "main"
+   ],
+   [
+    64,
+    1,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "SiteDesk | WhatsApp replies",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "scheduleTrigger",
+    "Every minute"
+   ],
+   [
+    260,
+    0,
+    "httpRequest",
+    "Claim reply"
+   ],
+   [
+    520,
+    0,
+    "executeWorkflow",
+    "Send via Twilio"
+   ],
+   [
+    780,
+    0,
+    "httpRequest",
+    "Record outcome"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "Util | Notify Sales Team",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "executeWorkflowTrigger",
+    "Start"
+   ],
+   [
+    260,
+    0,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    520,
+    0,
+    "if",
+    "Needs Lead Details?"
+   ],
+   [
+    780,
+    -100,
+    "httpRequest",
+    "Get Alert Payload"
+   ],
+   [
+    1040,
+    0,
+    "code",
+    "Build Notification"
+   ],
+   [
+    1560,
+    0,
+    "code",
+    "Summarize Sends"
+   ],
+   [
+    1820,
+    0,
+    "if",
+    "Any Delivered?"
+   ],
+   [
+    2080,
+    -80,
+    "httpRequest",
+    "Mark Alerted"
+   ],
+   [
+    2340,
+    -80,
+    "set",
+    "Result"
+   ],
+   [
+    2080,
+    100,
+    "stopAndError",
+    "Stop: All Sends Failed"
+   ],
+   [
+    1300,
+    0,
+    "twilio",
+    "Send Alert"
+   ],
+   [
+    1100,
+    700,
+    "httpRequest",
+    "Get Alert Emails"
+   ],
+   [
+    1320,
+    700,
+    "code",
+    "Build Alert Email"
+   ],
+   [
+    1540,
+    700,
+    "gmail",
+    "Send Alert Email"
+   ],
+   [
+    1780,
+    700,
+    "httpRequest",
+    "Archive Human Needed email"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    2,
+    4,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    3,
+    11,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    6,
+    9,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    4,
+    10,
+    "main"
+   ],
+   [
+    10,
+    5,
+    "main"
+   ],
+   [
+    11,
+    12,
+    "main"
+   ],
+   [
+    12,
+    13,
+    "main"
+   ],
+   [
+    13,
+    14,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "SiteDesk | Twilio delivery check",
+  "active": false,
+  "nodes": [
+   [
+    0,
+    0,
+    "manualTrigger",
+    "Inspect sandbox"
+   ],
+   [
+    224,
+    0,
+    "httpRequest",
+    "Config"
+   ],
+   [
+    448,
+    0,
+    "httpRequest",
+    "Recent sandbox events"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "10 | Property Announcement (Dry-run Draft)",
+  "active": false,
+  "nodes": [
+   [
+    260,
+    300,
+    "executeWorkflowTrigger",
+    "Property Published - Internal Input"
+   ],
+   [
+    550,
+    300,
+    "code",
+    "Plan Consented Audience - No Send"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "09 | Daily Staff Summary Email",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "scheduleTrigger",
+    "Every Day 8 PM"
+   ],
+   [
+    224,
+    0,
+    "httpRequest",
+    "Load Staff Summaries"
+   ],
+   [
+    448,
+    0,
+    "code",
+    "Build Summary Emails"
+   ],
+   [
+    672,
+    0,
+    "gmail",
+    "Send Summary Email"
+   ],
+   [
+    896,
+    0,
+    "httpRequest",
+    "Log Summary Result"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "07 | Media Archiver",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "scheduleTrigger",
+    "Every 5 Minutes"
+   ],
+   [
+    224,
+    0,
+    "httpRequest",
+    "Ensure Private Bucket"
+   ],
+   [
+    448,
+    0,
+    "httpRequest",
+    "Get Leads"
+   ],
+   [
+    672,
+    0,
+    "httpRequest",
+    "List Twilio Messages"
+   ],
+   [
+    896,
+    0,
+    "code",
+    "Pick New Media"
+   ],
+   [
+    1120,
+    0,
+    "httpRequest",
+    "List Media"
+   ],
+   [
+    1344,
+    0,
+    "code",
+    "Build File Paths"
+   ],
+   [
+    1568,
+    0,
+    "httpRequest",
+    "Download File"
+   ],
+   [
+    1792,
+    0,
+    "httpRequest",
+    "Upload to Storage"
+   ],
+   [
+    2240,
+    0,
+    "code",
+    "Mark Done"
+   ],
+   [
+    2016,
+    0,
+    "httpRequest",
+    "Register File"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    8,
+    10,
+    "main"
+   ],
+   [
+    10,
+    9,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "Util | Generate Brochure PDFs",
+  "active": false,
+  "nodes": [
+   [
+    -112,
+    80,
+    "manualTrigger",
+    "Run Brochure Build"
+   ],
+   [
+    224,
+    32,
+    "httpRequest",
+    "List Active Projects"
+   ],
+   [
+    576,
+    80,
+    "httpRequest",
+    "Build Brochure PDF"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "Util | Sync Knowledge Base (embeddings)",
+  "active": false,
+  "nodes": [
+   [
+    0,
+    200,
+    "manualTrigger",
+    "Run KB Sync"
+   ],
+   [
+    280,
+    200,
+    "httpRequest",
+    "Embed 1"
+   ],
+   [
+    540,
+    200,
+    "httpRequest",
+    "Embed 2"
+   ],
+   [
+    800,
+    200,
+    "httpRequest",
+    "Embed 3"
+   ],
+   [
+    1060,
+    200,
+    "httpRequest",
+    "Embed 4"
+   ],
+   [
+    1320,
+    200,
+    "httpRequest",
+    "Embed 5"
+   ],
+   [
+    1580,
+    200,
+    "httpRequest",
+    "Embed 6"
+   ],
+   [
+    1840,
+    200,
+    "httpRequest",
+    "Embed 7"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "Util | Send WhatsApp",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "executeWorkflowTrigger",
+    "Start"
+   ],
+   [
+    272,
+    0,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    528,
+    0,
+    "httpRequest",
+    "Get Lead"
+   ],
+   [
+    784,
+    0,
+    "code",
+    "Build WA Payload"
+   ],
+   [
+    1040,
+    0,
+    "if",
+    "Allowed?"
+   ],
+   [
+    1568,
+    -160,
+    "code",
+    "Parse Send Result"
+   ],
+   [
+    1824,
+    -160,
+    "httpRequest",
+    "Log Outbound"
+   ],
+   [
+    2080,
+    -160,
+    "set",
+    "Result: Sent"
+   ],
+   [
+    1568,
+    64,
+    "httpRequest",
+    "Log Failed Send"
+   ],
+   [
+    1824,
+    64,
+    "set",
+    "Result: Failed"
+   ],
+   [
+    1312,
+    192,
+    "set",
+    "Result: Blocked"
+   ],
+   [
+    1300,
+    -80,
+    "twilio",
+    "Send WhatsApp"
+   ],
+   [
+    1176,
+    -200,
+    "if",
+    "Rich Message?"
+   ],
+   [
+    1440,
+    -260,
+    "httpRequest",
+    "Send WhatsApp (Rich)"
+   ],
+   [
+    1308,
+    -260,
+    "wait",
+    "Pace Rich Sends"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    12,
+    "main"
+   ],
+   [
+    4,
+    10,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    8,
+    9,
+    "main"
+   ],
+   [
+    11,
+    5,
+    "main"
+   ],
+   [
+    11,
+    8,
+    "main"
+   ],
+   [
+    12,
+    14,
+    "main"
+   ],
+   [
+    12,
+    11,
+    "main"
+   ],
+   [
+    13,
+    5,
+    "main"
+   ],
+   [
+    13,
+    8,
+    "main"
+   ],
+   [
+    14,
+    13,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "08 | Booking Calendar Page (own calendar)",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "webhook",
+    "Calendar Page (GET)"
+   ],
+   [
+    260,
+    0,
+    "code",
+    "Prepare GET"
+   ],
+   [
+    520,
+    0,
+    "httpRequest",
+    "Link Info (GET)"
+   ],
+   [
+    780,
+    0,
+    "httpRequest",
+    "Slots (GET)"
+   ],
+   [
+    1040,
+    0,
+    "code",
+    "Render Page"
+   ],
+   [
+    2100,
+    250,
+    "respondToWebhook",
+    "Respond HTML"
+   ],
+   [
+    0,
+    500,
+    "webhook",
+    "Book Slot (POST)"
+   ],
+   [
+    260,
+    500,
+    "code",
+    "Prepare POST"
+   ],
+   [
+    520,
+    500,
+    "httpRequest",
+    "Link Info (POST)"
+   ],
+   [
+    780,
+    500,
+    "code",
+    "Build Book Request"
+   ],
+   [
+    1040,
+    500,
+    "httpRequest",
+    "Book (Supabase)"
+   ],
+   [
+    1300,
+    500,
+    "code",
+    "Split Jobs"
+   ],
+   [
+    1560,
+    500,
+    "executeWorkflow",
+    "Send Confirmation"
+   ],
+   [
+    1820,
+    500,
+    "code",
+    "Render Result"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    8,
+    9,
+    "main"
+   ],
+   [
+    9,
+    10,
+    "main"
+   ],
+   [
+    10,
+    11,
+    "main"
+   ],
+   [
+    11,
+    12,
+    "main"
+   ],
+   [
+    12,
+    13,
+    "main"
+   ],
+   [
+    13,
+    5,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "07 | Agent Actions (pickers, photos, booking)",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    200,
+    "webhook",
+    "Agent Action (POST)"
+   ],
+   [
+    300,
+    200,
+    "httpRequest",
+    "Run Action (Supabase)"
+   ],
+   [
+    600,
+    200,
+    "code",
+    "Split Jobs"
+   ],
+   [
+    900,
+    200,
+    "executeWorkflow",
+    "Send Messages"
+   ],
+   [
+    1200,
+    200,
+    "code",
+    "Build Response"
+   ],
+   [
+    1500,
+    200,
+    "respondToWebhook",
+    "Respond to Agent"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "Util | Setup (KB embeddings + Twilio templates)",
+  "active": false,
+  "nodes": [
+   [
+    0,
+    200,
+    "manualTrigger",
+    "Run Setup"
+   ],
+   [
+    300,
+    40,
+    "httpRequest",
+    "Embed KB (1)"
+   ],
+   [
+    300,
+    360,
+    "code",
+    "Build Template Definitions"
+   ],
+   [
+    600,
+    360,
+    "httpRequest",
+    "Create Twilio Content Template"
+   ],
+   [
+    900,
+    360,
+    "code",
+    "Collect Template SIDs"
+   ],
+   [
+    1200,
+    360,
+    "httpRequest",
+    "Save Template SIDs"
+   ],
+   [
+    560,
+    40,
+    "httpRequest",
+    "Embed KB (2)"
+   ],
+   [
+    820,
+    40,
+    "httpRequest",
+    "Embed KB (3)"
+   ],
+   [
+    1080,
+    40,
+    "httpRequest",
+    "Embed KB (4)"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    0,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    1,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "Error Handler",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "errorTrigger",
+    "Error Trigger"
+   ],
+   [
+    260,
+    0,
+    "code",
+    "Format Error"
+   ],
+   [
+    520,
+    0,
+    "httpRequest",
+    "Log Error"
+   ],
+   [
+    780,
+    0,
+    "if",
+    "Should Notify?"
+   ],
+   [
+    1040,
+    -60,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    1300,
+    -60,
+    "code",
+    "Build Error Alert"
+   ],
+   [
+    1560,
+    -60,
+    "if",
+    "Configured?"
+   ],
+   [
+    1800,
+    -60,
+    "twilio",
+    "Send Error Alert"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "01 | Lead Capture (All Sources)",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "webhook",
+    "Webhook: Website / CRM"
+   ],
+   [
+    272,
+    0,
+    "code",
+    "Normalize: Generic"
+   ],
+   [
+    1312,
+    384,
+    "code",
+    "Validate Phone"
+   ],
+   [
+    1568,
+    384,
+    "if",
+    "Valid Phone?"
+   ],
+   [
+    1824,
+    304,
+    "httpRequest",
+    "Upsert Lead"
+   ],
+   [
+    2080,
+    304,
+    "if",
+    "New Lead?"
+   ],
+   [
+    2352,
+    224,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    2608,
+    224,
+    "code",
+    "Build First Reply"
+   ],
+   [
+    2864,
+    224,
+    "executeWorkflow",
+    "Send First Reply"
+   ],
+   [
+    2352,
+    448,
+    "noOp",
+    "Duplicate: Source Logged Only"
+   ],
+   [
+    1824,
+    560,
+    "httpRequest",
+    "Log Rejected Lead"
+   ],
+   [
+    0,
+    384,
+    "webhook",
+    "Webhook: FB Verify (GET)"
+   ],
+   [
+    272,
+    384,
+    "httpRequest",
+    "Load Config (FB verify)"
+   ],
+   [
+    528,
+    384,
+    "if",
+    "FB Token OK?"
+   ],
+   [
+    784,
+    336,
+    "respondToWebhook",
+    "Respond: Challenge"
+   ],
+   [
+    784,
+    480,
+    "respondToWebhook",
+    "Respond: Forbidden"
+   ],
+   [
+    0,
+    608,
+    "webhook",
+    "Webhook: FB Leadgen (POST)"
+   ],
+   [
+    272,
+    608,
+    "code",
+    "Extract Leadgen IDs"
+   ],
+   [
+    528,
+    608,
+    "httpRequest",
+    "Fetch FB Lead"
+   ],
+   [
+    784,
+    608,
+    "code",
+    "Normalize: Facebook"
+   ],
+   [
+    0,
+    944,
+    "emailReadImap",
+    "Email: Portal Leads (IMAP)"
+   ],
+   [
+    272,
+    944,
+    "code",
+    "Normalize: Portal Email"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    3,
+    10,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    5,
+    9,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    11,
+    12,
+    "main"
+   ],
+   [
+    12,
+    13,
+    "main"
+   ],
+   [
+    13,
+    14,
+    "main"
+   ],
+   [
+    13,
+    15,
+    "main"
+   ],
+   [
+    16,
+    17,
+    "main"
+   ],
+   [
+    17,
+    18,
+    "main"
+   ],
+   [
+    18,
+    19,
+    "main"
+   ],
+   [
+    19,
+    2,
+    "main"
+   ],
+   [
+    20,
+    21,
+    "main"
+   ],
+   [
+    21,
+    2,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "06 | Visit Calendar Sync (Google Calendar)",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    96,
+    "scheduleTrigger",
+    "Every 5 Minutes"
+   ],
+   [
+    224,
+    96,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    448,
+    96,
+    "httpRequest",
+    "Get Unsynced Visits"
+   ],
+   [
+    672,
+    96,
+    "if",
+    "Create or Delete?"
+   ],
+   [
+    896,
+    0,
+    "googleCalendar",
+    "Create Calendar Event"
+   ],
+   [
+    1120,
+    0,
+    "httpRequest",
+    "Mark Synced (created)"
+   ],
+   [
+    896,
+    192,
+    "googleCalendar",
+    "Delete Calendar Event"
+   ],
+   [
+    1120,
+    192,
+    "httpRequest",
+    "Mark Synced (deleted)"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ],
+   [
+    3,
+    4,
+    "main"
+   ],
+   [
+    3,
+    6,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "05 | Daily Owner Digest",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "scheduleTrigger",
+    "Daily 9 PM"
+   ],
+   [
+    260,
+    0,
+    "httpRequest",
+    "Get Digest"
+   ],
+   [
+    520,
+    0,
+    "code",
+    "Build Digest Payload"
+   ],
+   [
+    780,
+    0,
+    "executeWorkflow",
+    "Notify Owner"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    3,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "04 | Follow-up Drip",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "scheduleTrigger",
+    "Every Hour"
+   ],
+   [
+    260,
+    0,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    520,
+    0,
+    "httpRequest",
+    "Get Due Follow-ups"
+   ],
+   [
+    1040,
+    -120,
+    "noOp",
+    "Done"
+   ],
+   [
+    1040,
+    60,
+    "code",
+    "Build Follow-up Payload"
+   ],
+   [
+    1300,
+    60,
+    "executeWorkflow",
+    "Send WhatsApp Template"
+   ],
+   [
+    1560,
+    60,
+    "httpRequest",
+    "Log Follow-up"
+   ],
+   [
+    1820,
+    60,
+    "wait",
+    "Throttle 1s"
+   ],
+   [
+    780,
+    0,
+    "splitInBatches",
+    "Loop Over Leads"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    8,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    8,
+    3,
+    "main"
+   ],
+   [
+    8,
+    4,
+    "main"
+   ]
+  ]
+ },
+ {
+  "name": "03 | Site Visit Reminders",
+  "active": true,
+  "nodes": [
+   [
+    0,
+    0,
+    "scheduleTrigger",
+    "Every 5 Minutes"
+   ],
+   [
+    260,
+    0,
+    "httpRequest",
+    "Load Config"
+   ],
+   [
+    520,
+    0,
+    "httpRequest",
+    "Get Due Reminders"
+   ],
+   [
+    1040,
+    -120,
+    "noOp",
+    "Done"
+   ],
+   [
+    1040,
+    60,
+    "code",
+    "Build Reminder Payload"
+   ],
+   [
+    1300,
+    60,
+    "executeWorkflow",
+    "Send WhatsApp Template"
+   ],
+   [
+    1560,
+    60,
+    "httpRequest",
+    "Log Reminder"
+   ],
+   [
+    1820,
+    60,
+    "wait",
+    "Throttle 1s"
+   ],
+   [
+    780,
+    0,
+    "splitInBatches",
+    "Loop Over Reminders"
+   ]
+  ],
+  "edges": [
+   [
+    0,
+    1,
+    "main"
+   ],
+   [
+    1,
+    2,
+    "main"
+   ],
+   [
+    2,
+    8,
+    "main"
+   ],
+   [
+    4,
+    5,
+    "main"
+   ],
+   [
+    5,
+    6,
+    "main"
+   ],
+   [
+    6,
+    7,
+    "main"
+   ],
+   [
+    7,
+    8,
+    "main"
+   ],
+   [
+    8,
+    3,
+    "main"
+   ],
+   [
+    8,
+    4,
+    "main"
+   ]
+  ]
+ }
+]
